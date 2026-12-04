@@ -197,39 +197,7 @@
             line-height: 1.4;
         }
 
-        .artist-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            margin-top: 6px;
-            margin-bottom: 10px;
-        }
-
-        .artist-chip {
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-main);
-            padding: 8px 8px;
-            border-radius: 10px;
-            font-size: 0.76rem;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .artist-chip small {
-            display: block;
-            font-size: 0.65rem;
-            color: var(--text-muted);
-        }
-
-        .artist-chip.active {
-            background: rgba(45, 212, 191, 0.18);
-            border-color: var(--accent-teal);
-            color: #fff;
-        }
-
-        .spatial-panel input[type="text"],
+        .spatial-panel input[type="url"],
         .spatial-panel input[type="file"] {
             width: 100%;
             margin-top: 5px;
@@ -240,33 +208,6 @@
             padding: 8px 10px;
             border-radius: 10px;
             font-size: 0.8rem;
-        }
-
-        .yt-bar {
-            display: flex;
-            gap: 6px;
-            margin-top: 4px;
-        }
-
-        .mini-btn {
-            background: rgba(45, 212, 191, 0.18);
-            border: 1px solid rgba(45, 212, 191, 0.45);
-            color: #e2e8f0;
-            padding: 8px 11px;
-            border-radius: 10px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .yt-frame-box {
-            margin-top: 10px;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-subtle);
-            background: rgba(7, 11, 20, 0.9);
-            display: none;
         }
 
         select {
@@ -555,7 +496,7 @@
                 </button>
                 <button class="option-btn" data-wave="spatial" onclick="selectWave('spatial', this)">
                     <span data-i18n="w_spatial">Prostorni preljev</span>
-                    <small data-i18n="w_spatial_sub">Izvođač / YT ili baza</small>
+                    <small data-i18n="w_spatial_sub">Preljev L/D za tvoj audio</small>
                 </button>
                 <button class="option-btn emdr-btn" data-wave="emdr" onclick="selectWave('emdr', this)">
                     <span data-i18n="w_emdr">EMDR Reset (0.33 Hz)</span>
@@ -566,49 +507,21 @@
             <!-- KONTROLE ZA PROSTORNI PRELJEV -->
             <div id="spatial-panel" class="spatial-panel">
                 <div style="color:#5eead4; font-weight:600; margin-bottom:4px;" data-i18n="sp_title">
-                    Odaberi izvođača / stil ili muziku sa uređaja
+                    Prostorni preljev L/D (0.12 Hz)
                 </div>
-                <p style="color:#cbd5e1; margin-bottom:6px;" data-i18n="sp_fallback">
-                    Ako ne pustiš vanjski zvuk, preljev automatski radi na odabranoj frekvenciji i osnovnom tonu.
+                <p style="color:#cbd5e1; margin-bottom:8px;" data-i18n="sp_fallback">
+                    Za preljev samog zvuka u aplikaciji koristi audio fajl ili direktan MP3 link (bez fajla prelijeva osnovni ton).
                 </p>
 
-                <div class="artist-grid" id="artist-list">
-                    <button type="button" class="artist-chip active" data-query="Ludovico Einaudi Nuvole Bianche" onclick="pickArtist(this)">
-                        Ludovico Einaudi
-                        <small data-i18n="art_piano">Klavir • Smirivanje</small>
-                    </button>
-                    <button type="button" class="artist-chip" data-query="Max Richter Sleep ambient" onclick="pickArtist(this)">
-                        Max Richter
-                        <small data-i18n="art_ambient">Ambijent • Duboki mir</small>
-                    </button>
-                    <button type="button" class="artist-chip" data-query="Brian Eno Music for Airports" onclick="pickArtist(this)">
-                        Brian Eno
-                        <small data-i18n="art_space">Prostor • Opuštanje</small>
-                    </button>
-                    <button type="button" class="artist-chip" data-query="Nils Frahm Says ambient" onclick="pickArtist(this)">
-                        Nils Frahm
-                        <small data-i18n="art_focus">Fokus • Blagi ritam</small>
-                    </button>
-                </div>
-
-                <label for="artist-search-input" style="display:block; color:#94a3b8; font-size:0.74rem;" data-i18n="sp_yt_lbl">
-                    Izvođač ili numera na YouTube-u:
-                </label>
-                <div class="yt-bar">
-                    <input type="text" id="artist-search-input" style="margin:0;" value="Ludovico Einaudi Nuvole Bianche">
-                    <button type="button" class="mini-btn" onclick="openYouTubeSearch()" data-i18n="sp_yt_btn">Nađi na YT</button>
-                </div>
-
-                <div class="yt-frame-box" id="yt-frame-box">
-                    <iframe id="yt-embed-player" width="100%" height="145" src="" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen></iframe>
-                </div>
-
-                <label for="local-audio-file" style="display:block; color:#94a3b8; font-size:0.74rem; margin-top:8px;" data-i18n="sp_file_lbl">
-                    Ili odaberi audio fajl sa uređaja (MP3, WAV, OGG):
+                <label for="local-audio-file" style="display:block; color:#94a3b8; font-size:0.74rem;" data-i18n="sp_file_lbl">
+                    Audio fajl sa uređaja (MP3, WAV, OGG):
                 </label>
                 <input type="file" id="local-audio-file" accept="audio/*">
+
+                <label for="direct-audio-url" style="display:block; color:#94a3b8; font-size:0.74rem; margin-top:4px;" data-i18n="sp_url_lbl">
+                    Ili direktan audio URL (npr. .mp3):
+                </label>
+                <input type="url" id="direct-audio-url" placeholder="https://primjer.com/zvuk.mp3">
             </div>
         </div>
 
@@ -723,17 +636,12 @@
             w_theta: "Theta (6 Hz)", w_theta_sub: "Binauralni • Duboki reset",
             w_delta: "Delta (3 Hz)", w_delta_sub: "Binauralni • Gašenje napetosti",
             w_gamma: "Gama (40 Hz)", w_gamma_sub: "Binauralni • Fokus i bistrina",
-            w_spatial: "Prostorni preljev", w_spatial_sub: "Izvođač / YT ili baza",
+            w_spatial: "Prostorni preljev", w_spatial_sub: "Preljev L/D za tvoj audio",
             w_emdr: "EMDR Reset (0.33 Hz)", w_emdr_sub: "Bilateralni L/D • Emotivni blok",
-            sp_title: "Odaberi izvođača / stil ili muziku sa uređaja",
-            sp_fallback: "Ako ne pustiš vanjski zvuk, preljev automatski radi na odabranoj frekvenciji i osnovnom tonu.",
-            art_piano: "Klavir • Smirivanje",
-            art_ambient: "Ambijent • Duboki mir",
-            art_space: "Prostor • Opuštanje",
-            art_focus: "Fokus • Blagi ritam",
-            sp_yt_lbl: "Izvođač ili numera na YouTube-u:",
-            sp_yt_btn: "Nađi na YT",
-            sp_file_lbl: "Ili odaberi audio fajl sa uređaja (MP3, WAV, OGG):",
+            sp_title: "Prostorni preljev L/D (0.12 Hz)",
+            sp_fallback: "Za preljev samog zvuka u aplikaciji koristi audio fajl ili direktan MP3 link (bez fajla prelijeva osnovni ton).",
+            sp_file_lbl: "Audio fajl sa uređaja (MP3, WAV, OGG):",
+            sp_url_lbl: "Ili direktan audio URL (npr. .mp3):",
             sec_3: "3. Osnovni ton (Carrier frekvencija)",
             c_174: "174 Hz — Niska frekvencija za opuštanje",
             c_200: "200 Hz — Topli ton (Preporučeno za BT slušalice)",
@@ -788,17 +696,12 @@
             w_theta: "Theta (6 Hz)", w_theta_sub: "Binaural • Deep reset",
             w_delta: "Delta (3 Hz)", w_delta_sub: "Binaural • Tension release",
             w_gamma: "Gamma (40 Hz)", w_gamma_sub: "Binaural • Focus & clarity",
-            w_spatial: "Spatial Flow", w_spatial_sub: "Artist / YT or base",
+            w_spatial: "Spatial Flow", w_spatial_sub: "L/R flow for your audio",
             w_emdr: "EMDR Reset (0.33 Hz)", w_emdr_sub: "Bilateral L/R • Emotional block",
-            sp_title: "Choose an artist / style or audio from device",
-            sp_fallback: "If no external audio is played, the flow automatically runs on your selected frequency and base tone.",
-            art_piano: "Piano • Calming",
-            art_ambient: "Ambient • Deep peace",
-            art_space: "Space • Relaxation",
-            art_focus: "Focus • Gentle flow",
-            sp_yt_lbl: "Artist or track on YouTube:",
-            sp_yt_btn: "Find on YT",
-            sp_file_lbl: "Or choose an audio file from device (MP3, WAV, OGG):",
+            sp_title: "Spatial L/R Flow (0.12 Hz)",
+            sp_fallback: "To pan the sound itself inside the app, use an audio file or direct MP3 URL (otherwise it pans the base tone).",
+            sp_file_lbl: "Audio file from device (MP3, WAV, OGG):",
+            sp_url_lbl: "Or direct audio URL (e.g. .mp3):",
             sec_3: "3. Base Tone (Carrier frequency)",
             c_174: "174 Hz — Low grounding frequency",
             c_200: "200 Hz — Warm tone (Recommended for BT headphones)",
@@ -997,26 +900,6 @@
         document.getElementById('spatial-panel').style.display = (val === 'spatial') ? 'block' : 'none';
     }
 
-    function pickArtist(chip) {
-        document.querySelectorAll('.artist-chip').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        const q = chip.getAttribute('data-query') || '';
-        document.getElementById('artist-search-input').value = q;
-        loadYouTubePlaylistSearch(q);
-    }
-
-    function openYouTubeSearch() {
-        const q = document.getElementById('artist-search-input').value.trim();
-        loadYouTubePlaylistSearch(q || 'Ludovico Einaudi Nuvole Bianche');
-    }
-
-    function loadYouTubePlaylistSearch(queryText) {
-        const box = document.getElementById('yt-frame-box');
-        const frame = document.getElementById('yt-embed-player');
-        frame.src = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(queryText)}&autoplay=1`;
-        box.style.display = 'block';
-    }
-
     function selectDuration(sec, btn) {
         config.duration = sec;
         document.querySelectorAll('[data-duration]').forEach(b => b.classList.remove('active'));
@@ -1086,7 +969,7 @@
         };
     }
 
-    function createSpatialMode(ctx, carrierFreq, file, destination) {
+    function createSpatialMode(ctx, carrierFreq, file, url, destination) {
         const panSpeedHz = 0.12;
         const panner = ctx.createStereoPanner();
 
@@ -1095,28 +978,32 @@
         spatialLfo.frequency.setValueAtTime(panSpeedHz, ctx.currentTime);
 
         const lfoGain = ctx.createGain();
-        lfoGain.gain.setValueAtTime(0.8, ctx.currentTime);
+        lfoGain.gain.setValueAtTime(0.85, ctx.currentTime);
 
         spatialLfo.connect(lfoGain);
         lfoGain.connect(panner.pan);
         panner.connect(destination);
 
         let carrierOsc = null;
-        if (file) {
-            customObjectUrl = URL.createObjectURL(file);
-            customAudioEl = new Audio(customObjectUrl);
+        const audioSourceUrl = file ? URL.createObjectURL(file) : (url || "");
+
+        if (audioSourceUrl) {
+            if (file) customObjectUrl = audioSourceUrl;
+            customAudioEl = new Audio();
+            customAudioEl.crossOrigin = "anonymous";
+            customAudioEl.src = audioSourceUrl;
             customAudioEl.loop = true;
 
             const mediaSource = ctx.createMediaElementSource(customAudioEl);
             const softFilter = ctx.createBiquadFilter();
             softFilter.type = 'lowpass';
-            softFilter.frequency.setValueAtTime(2400, ctx.currentTime);
+            softFilter.frequency.setValueAtTime(2600, ctx.currentTime);
 
             mediaSource.connect(softFilter);
             softFilter.connect(panner);
 
             spatialLfo.start();
-            customAudioEl.play().catch(err => console.log("Spatial file play error:", err));
+            customAudioEl.play().catch(err => console.log("Spatial audio play error:", err));
         } else {
             carrierOsc = ctx.createOscillator();
             carrierOsc.type = 'sine';
@@ -1174,7 +1061,9 @@
         } else if (config.wave === 'spatial') {
             const fileInput = document.getElementById('local-audio-file');
             const chosenFile = (fileInput && fileInput.files && fileInput.files[0]) ? fileInput.files[0] : null;
-            activeModeEngine = createSpatialMode(audioCtx, config.carrier, chosenFile, masterGain);
+            const urlInput = document.getElementById('direct-audio-url');
+            const chosenUrl = urlInput ? urlInput.value.trim() : "";
+            activeModeEngine = createSpatialMode(audioCtx, config.carrier, chosenFile, chosenUrl, masterGain);
         } else {
             const beatFreq = waveDetails[config.wave].hz;
             activeModeEngine = createBinauralMode(audioCtx, config.carrier, beatFreq, masterGain);
