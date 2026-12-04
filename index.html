@@ -496,7 +496,7 @@
                 </button>
                 <button class="option-btn" data-wave="spatial" onclick="selectWave('spatial', this)">
                     <span data-i18n="w_spatial">Prostorni preljev</span>
-                    <small data-i18n="w_spatial_sub">Preljev L/D za tvoj audio</small>
+                    <small data-i18n="w_spatial_sub">Prostor i odjek oko sobe</small>
                 </button>
                 <button class="option-btn emdr-btn" data-wave="emdr" onclick="selectWave('emdr', this)">
                     <span data-i18n="w_emdr">EMDR Reset (0.33 Hz)</span>
@@ -507,10 +507,10 @@
             <!-- KONTROLE ZA PROSTORNI PRELJEV -->
             <div id="spatial-panel" class="spatial-panel">
                 <div style="color:#5eead4; font-weight:600; margin-bottom:4px;" data-i18n="sp_title">
-                    Prostorni preljev L/D (0.12 Hz)
+                    Prostorni ambijent i dubina (0.09 Hz)
                 </div>
                 <p style="color:#cbd5e1; margin-bottom:8px;" data-i18n="sp_fallback">
-                    Za preljev samog zvuka u aplikaciji koristi audio fajl ili direktan MP3 link (bez fajla prelijeva osnovni ton).
+                    Dodaje prostorni odjek i mekani filter za osjećaj dubine oko tebe. Bez fajla prelijeva osnovni ton.
                 </p>
 
                 <label for="local-audio-file" style="display:block; color:#94a3b8; font-size:0.74rem;" data-i18n="sp_file_lbl">
@@ -636,10 +636,10 @@
             w_theta: "Theta (6 Hz)", w_theta_sub: "Binauralni • Duboki reset",
             w_delta: "Delta (3 Hz)", w_delta_sub: "Binauralni • Gašenje napetosti",
             w_gamma: "Gama (40 Hz)", w_gamma_sub: "Binauralni • Fokus i bistrina",
-            w_spatial: "Prostorni preljev", w_spatial_sub: "Preljev L/D za tvoj audio",
+            w_spatial: "Prostorni preljev", w_spatial_sub: "Prostor i odjek oko sobe",
             w_emdr: "EMDR Reset (0.33 Hz)", w_emdr_sub: "Bilateralni L/D • Emotivni blok",
-            sp_title: "Prostorni preljev L/D (0.12 Hz)",
-            sp_fallback: "Za preljev samog zvuka u aplikaciji koristi audio fajl ili direktan MP3 link (bez fajla prelijeva osnovni ton).",
+            sp_title: "Prostorni ambijent i dubina (0.09 Hz)",
+            sp_fallback: "Dodaje prostorni odjek i mekani filter za osjećaj dubine oko tebe. Bez fajla prelijeva osnovni ton.",
             sp_file_lbl: "Audio fajl sa uređaja (MP3, WAV, OGG):",
             sp_url_lbl: "Ili direktan audio URL (npr. .mp3):",
             sec_3: "3. Osnovni ton (Carrier frekvencija)",
@@ -673,7 +673,7 @@
             exhale_long: "DUGI, SPORI IZDAH",
             exhale_long_sub: "Polako ispuštaj zrak kroz usta (6.5s)",
             emdr_sub_hint: "Prati očima krug lijevo-desno i diši u ritmu",
-            spatial_sub_hint: "Spori prostorni preljev u ritmu disanja",
+            spatial_sub_hint: "Prostorni odjek i blago kruženje oko tebe",
             vagus_title: "2. Živac Vagus i srčani ritam (0.1 Hz)",
             vagus_desc: "Ritmom od 6 ciklusa u minuti aktiviran je parasimpatikus. Usklađeni su rad srca i disanje (HRV), čime je prekinuto lučenje kortizola.",
             base_title: "3. Zvučna baza",
@@ -696,10 +696,10 @@
             w_theta: "Theta (6 Hz)", w_theta_sub: "Binaural • Deep reset",
             w_delta: "Delta (3 Hz)", w_delta_sub: "Binaural • Tension release",
             w_gamma: "Gamma (40 Hz)", w_gamma_sub: "Binaural • Focus & clarity",
-            w_spatial: "Spatial Flow", w_spatial_sub: "L/R flow for your audio",
+            w_spatial: "Spatial Flow", w_spatial_sub: "Room depth & reverb",
             w_emdr: "EMDR Reset (0.33 Hz)", w_emdr_sub: "Bilateral L/R • Emotional block",
-            sp_title: "Spatial L/R Flow (0.12 Hz)",
-            sp_fallback: "To pan the sound itself inside the app, use an audio file or direct MP3 URL (otherwise it pans the base tone).",
+            sp_title: "Spatial Ambience & Depth (0.09 Hz)",
+            sp_fallback: "Adds room reverb and a gentle filter for depth around you. Without a file, it pans the base tone.",
             sp_file_lbl: "Audio file from device (MP3, WAV, OGG):",
             sp_url_lbl: "Or direct audio URL (e.g. .mp3):",
             sec_3: "3. Base Tone (Carrier frequency)",
@@ -733,7 +733,7 @@
             exhale_long: "LONG, SLOW EXHALE",
             exhale_long_sub: "Slowly release air through your mouth (6.5s)",
             emdr_sub_hint: "Follow the orb left-to-right with your eyes and breathe",
-            spatial_sub_hint: "Slow spatial flow in rhythm with your breathing",
+            spatial_sub_hint: "Spatial reverb and gentle movement around you",
             vagus_title: "2. Vagus Nerve & Heart Rate (0.1 Hz)",
             vagus_desc: "At 6 breaths per minute, your parasympathetic system was activated, synchronizing heart rate and breathing (HRV) to halt cortisol release.",
             base_title: "3. Sound Base",
@@ -780,12 +780,12 @@
             }
         },
         spatial: {
-            hz: 0.12,
-            name: { bs: "Prostorni preljev (0.12 Hz)", en: "Spatial Flow (0.12 Hz)" },
-            title: { bs: "1. Prostorni preljev (0.12 Hz)", en: "1. Spatial Flow (0.12 Hz)" },
+            hz: 0.09,
+            name: { bs: "Prostorni preljev (0.09 Hz)", en: "Spatial Flow (0.09 Hz)" },
+            title: { bs: "1. Prostorni preljev i dubina (0.09 Hz)", en: "1. Spatial Flow & Depth (0.09 Hz)" },
             brainEffect: {
-                bs: "Spori i mekani prostorni preljev stvara smirujuću dubinu i blagu bilateralnu ravnotežu bez naglih skokova.",
-                en: "A slow, gentle spatial flow creates calming depth and soft bilateral balance without harsh jumps."
+                bs: "Prostorni odjek, mekani filter i sporo kruženje stvorili su osjećaj dubine i prostora oko tebe bez oštrih skokova.",
+                en: "Room reverb, a gentle filter, and slow movement created a sense of depth around you without harsh jumps."
             }
         },
         emdr: {
@@ -839,10 +839,6 @@
     let noiseFilter = null;
     let noiseGain = null;
     let quranAudio = null;
-
-    let customAudioEl = null;
-    let customObjectUrl = null;
-    let spatialLfo = null;
 
     let isRunning = false;
     let sessionStartTime = 0;
@@ -969,22 +965,71 @@
         };
     }
 
+    function createRoomImpulseResponse(ctx, durationSec = 1.8, decay = 2.5) {
+        const length = Math.floor(ctx.sampleRate * durationSec);
+        const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
+
+        for (let ch = 0; ch < 2; ch++) {
+            const data = impulse.getChannelData(ch);
+            for (let i = 0; i < length; i++) {
+                const env = Math.pow(1 - i / length, decay);
+                const chOffset = ch === 0 ? 1 : -1;
+                data[i] = ((Math.random() * 2 - 1) + chOffset * 0.08 * Math.sin(i * 0.03)) * env;
+            }
+        }
+        return impulse;
+    }
+
     function createSpatialMode(ctx, carrierFreq, file, url, destination) {
-        const panSpeedHz = 0.12;
+        const inputNode = ctx.createGain();
+        inputNode.gain.setValueAtTime(1.0, ctx.currentTime);
+
+        const roomFilter = ctx.createBiquadFilter();
+        roomFilter.type = 'lowpass';
+        roomFilter.frequency.setValueAtTime(2200, ctx.currentTime);
+        roomFilter.Q.setValueAtTime(1.2, ctx.currentTime);
+
         const panner = ctx.createStereoPanner();
+        const panLfo = ctx.createOscillator();
+        panLfo.type = 'sine';
+        panLfo.frequency.setValueAtTime(0.09, ctx.currentTime);
 
-        spatialLfo = ctx.createOscillator();
-        spatialLfo.type = 'sine';
-        spatialLfo.frequency.setValueAtTime(panSpeedHz, ctx.currentTime);
+        const panGain = ctx.createGain();
+        panGain.gain.setValueAtTime(0.65, ctx.currentTime);
+        panLfo.connect(panGain);
+        panGain.connect(panner.pan);
 
-        const lfoGain = ctx.createGain();
-        lfoGain.gain.setValueAtTime(0.85, ctx.currentTime);
+        const filterLfo = ctx.createOscillator();
+        filterLfo.type = 'sine';
+        filterLfo.frequency.setValueAtTime(0.06, ctx.currentTime);
 
-        spatialLfo.connect(lfoGain);
-        lfoGain.connect(panner.pan);
-        panner.connect(destination);
+        const filterGain = ctx.createGain();
+        filterGain.gain.setValueAtTime(650, ctx.currentTime);
+        filterLfo.connect(filterGain);
+        filterGain.connect(roomFilter.frequency);
+
+        const convolver = ctx.createConvolver();
+        convolver.buffer = createRoomImpulseResponse(ctx, 1.8, 2.5);
+
+        const wetGain = ctx.createGain();
+        wetGain.gain.setValueAtTime(0.32, ctx.currentTime);
+
+        const dryGain = ctx.createGain();
+        dryGain.gain.setValueAtTime(0.85, ctx.currentTime);
+
+        inputNode.connect(roomFilter);
+        roomFilter.connect(panner);
+
+        panner.connect(dryGain);
+        dryGain.connect(destination);
+
+        panner.connect(convolver);
+        convolver.connect(wetGain);
+        wetGain.connect(destination);
 
         let carrierOsc = null;
+        let customAudioEl = null;
+        let customObjectUrl = null;
         const audioSourceUrl = file ? URL.createObjectURL(file) : (url || "");
 
         if (audioSourceUrl) {
@@ -995,33 +1040,26 @@
             customAudioEl.loop = true;
 
             const mediaSource = ctx.createMediaElementSource(customAudioEl);
-            const softFilter = ctx.createBiquadFilter();
-            softFilter.type = 'lowpass';
-            softFilter.frequency.setValueAtTime(2600, ctx.currentTime);
-
-            mediaSource.connect(softFilter);
-            softFilter.connect(panner);
-
-            spatialLfo.start();
+            mediaSource.connect(inputNode);
             customAudioEl.play().catch(err => console.log("Spatial audio play error:", err));
         } else {
             carrierOsc = ctx.createOscillator();
             carrierOsc.type = 'sine';
             carrierOsc.frequency.setValueAtTime(carrierFreq, ctx.currentTime);
-            carrierOsc.connect(panner);
-
+            carrierOsc.connect(inputNode);
             carrierOsc.start();
-            spatialLfo.start();
         }
+
+        panLfo.start();
+        filterLfo.start();
 
         return {
             stop: () => {
                 try {
-                    if (spatialLfo) {
-                        spatialLfo.stop();
-                        spatialLfo.disconnect();
-                        spatialLfo = null;
-                    }
+                    panLfo.stop();
+                    panLfo.disconnect();
+                    filterLfo.stop();
+                    filterLfo.disconnect();
                     if (carrierOsc) {
                         carrierOsc.stop();
                         carrierOsc.disconnect();
@@ -1227,7 +1265,7 @@
             phaseSub = tDict.emdr_sub_hint;
         } else if (config.wave === 'spatial') {
             const maxSlide = (document.getElementById('visualizer-box').clientWidth / 2) - 65;
-            const panX = Math.sin(2 * Math.PI * 0.12 * elapsedSec) * (maxSlide * 0.85);
+            const panX = Math.sin(2 * Math.PI * 0.09 * elapsedSec) * (maxSlide * 0.65);
             const scale = 0.8 + (breathLevel * 0.55);
             orb.style.transform = `translateX(${panX.toFixed(2)}px) scale(${scale.toFixed(4)})`;
             phaseSub = tDict.spatial_sub_hint;
