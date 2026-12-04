@@ -496,7 +496,7 @@
                 </button>
                 <button class="option-btn" data-wave="spatial" onclick="selectWave('spatial', this)">
                     <span data-i18n="w_spatial">Prostorni preljev</span>
-                    <small data-i18n="w_spatial_sub">Virtualni surround prostor</small>
+                    <small data-i18n="w_spatial_sub">Sporo kruženje i dubina</small>
                 </button>
                 <button class="option-btn emdr-btn" data-wave="emdr" onclick="selectWave('emdr', this)">
                     <span data-i18n="w_emdr">EMDR Reset (0.33 Hz)</span>
@@ -507,10 +507,10 @@
             <!-- KONTROLE ZA PROSTORNI PRELJEV -->
             <div id="spatial-panel" class="spatial-panel">
                 <div style="color:#5eead4; font-weight:600; margin-bottom:4px;" data-i18n="sp_title">
-                    Virtualni surround prostor i dubina
+                    Sporo kruženje (0.08 Hz) i blagi odjek
                 </div>
                 <p style="color:#cbd5e1; margin-bottom:8px;" data-i18n="sp_fallback">
-                    Dijeli zvuk na prednje kanale sa blagim kašnjenjem, sobni odjek i dubinu. Bez fajla koristi osnovni ton.
+                    Glatko kruženje zvuka sa blagim prostornim odjekom. Bez fajla koristi osnovni ton.
                 </p>
 
                 <label for="local-audio-file" style="display:block; color:#94a3b8; font-size:0.74rem;" data-i18n="sp_file_lbl">
@@ -636,10 +636,10 @@
             w_theta: "Theta (6 Hz)", w_theta_sub: "Binauralni • Duboki reset",
             w_delta: "Delta (3 Hz)", w_delta_sub: "Binauralni • Gašenje napetosti",
             w_gamma: "Gama (40 Hz)", w_gamma_sub: "Binauralni • Fokus i bistrina",
-            w_spatial: "Prostorni preljev", w_spatial_sub: "Virtualni surround prostor",
+            w_spatial: "Prostorni preljev", w_spatial_sub: "Sporo kruženje i dubina",
             w_emdr: "EMDR Reset (0.33 Hz)", w_emdr_sub: "Bilateralni L/D • Emotivni blok",
-            sp_title: "Virtualni surround prostor i dubina",
-            sp_fallback: "Dijeli zvuk na prednje kanale sa blagim kašnjenjem, sobni odjek i dubinu. Bez fajla koristi osnovni ton.",
+            sp_title: "Sporo kruženje (0.08 Hz) i blagi odjek",
+            sp_fallback: "Glatko kruženje zvuka sa blagim prostornim odjekom. Bez fajla koristi osnovni ton.",
             sp_file_lbl: "Audio fajl sa uređaja (MP3, WAV, OGG):",
             sp_url_lbl: "Ili direktan audio URL (npr. .mp3):",
             sec_3: "3. Osnovni ton (Carrier frekvencija)",
@@ -673,7 +673,7 @@
             exhale_long: "DUGI, SPORI IZDAH",
             exhale_long_sub: "Polako ispuštaj zrak kroz usta (6.5s)",
             emdr_sub_hint: "Prati očima krug lijevo-desno i diši u ritmu",
-            spatial_sub_hint: "Virtualni surround prostor i odjek oko tebe",
+            spatial_sub_hint: "Sporo kruženje zvuka i blagi odjek",
             vagus_title: "2. Živac Vagus i srčani ritam (0.1 Hz)",
             vagus_desc: "Ritmom od 6 ciklusa u minuti aktiviran je parasimpatikus. Usklađeni su rad srca i disanje (HRV), čime je prekinuto lučenje kortizola.",
             base_title: "3. Zvučna baza",
@@ -696,10 +696,10 @@
             w_theta: "Theta (6 Hz)", w_theta_sub: "Binaural • Deep reset",
             w_delta: "Delta (3 Hz)", w_delta_sub: "Binaural • Tension release",
             w_gamma: "Gamma (40 Hz)", w_gamma_sub: "Binaural • Focus & clarity",
-            w_spatial: "Spatial Flow", w_spatial_sub: "Virtual surround space",
+            w_spatial: "Spatial Flow", w_spatial_sub: "Slow orbit & depth",
             w_emdr: "EMDR Reset (0.33 Hz)", w_emdr_sub: "Bilateral L/R • Emotional block",
-            sp_title: "Virtual Surround Space & Depth",
-            sp_fallback: "Splits sound into front channels with gentle delay, room reverb, and low depth. Without a file, uses the base tone.",
+            sp_title: "Slow Orbit (0.08 Hz) & Gentle Reverb",
+            sp_fallback: "Smooth circular movement with a gentle room tail. Without a file, uses the base tone.",
             sp_file_lbl: "Audio file from device (MP3, WAV, OGG):",
             sp_url_lbl: "Or direct audio URL (e.g. .mp3):",
             sec_3: "3. Base Tone (Carrier frequency)",
@@ -733,7 +733,7 @@
             exhale_long: "LONG, SLOW EXHALE",
             exhale_long_sub: "Slowly release air through your mouth (6.5s)",
             emdr_sub_hint: "Follow the orb left-to-right with your eyes and breathe",
-            spatial_sub_hint: "Virtual surround space and reverb around you",
+            spatial_sub_hint: "Slow circular sound movement and gentle depth",
             vagus_title: "2. Vagus Nerve & Heart Rate (0.1 Hz)",
             vagus_desc: "At 6 breaths per minute, your parasympathetic system was activated, synchronizing heart rate and breathing (HRV) to halt cortisol release.",
             base_title: "3. Sound Base",
@@ -781,11 +781,11 @@
         },
         spatial: {
             hz: 0.08,
-            name: { bs: "Prostorni preljev (Virtualni surround)", en: "Spatial Flow (Virtual Surround)" },
-            title: { bs: "1. Prostorni preljev — Virtualni surround", en: "1. Spatial Flow — Virtual Surround" },
+            name: { bs: "Prostorni preljev (0.08 Hz)", en: "Spatial Flow (0.08 Hz)" },
+            title: { bs: "1. Prostorni preljev (0.08 Hz)", en: "1. Spatial Flow (0.08 Hz)" },
             brainEffect: {
-                bs: "Kombinacija blagog vremenskog kašnjenja, sobnog odjeka i niskog sloja stvorila je širi, prostorniji zvuk oko tebe.",
-                en: "A blend of subtle delay, room reverb, and low depth created a wider, more enveloping sound around you."
+                bs: "Sporo kruženje sa blagim prostornim odjekom stvorilo je mekši osjećaj prostora bez oštrog EMDR prelaza.",
+                en: "Slow circular movement with gentle reverb created a softer sense of space without a sharp EMDR jump."
             }
         },
         emdr: {
@@ -965,90 +965,49 @@
         };
     }
 
-    function createSurroundImpulseResponse(ctx, durationSec = 2.1, decay = 2.6) {
+    function createGentleReverbBuffer(ctx, durationSec = 1.2, decay = 3.0) {
         const length = Math.floor(ctx.sampleRate * durationSec);
         const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
-
         for (let ch = 0; ch < 2; ch++) {
             const data = impulse.getChannelData(ch);
             for (let i = 0; i < length; i++) {
                 const env = Math.pow(1 - i / length, decay);
-                const phase = Math.sin(i * (ch === 0 ? 0.025 : 0.031));
-                data[i] = ((Math.random() * 2 - 1) * 0.85 + phase * 0.15) * env;
+                data[i] = (Math.random() * 2 - 1) * env;
             }
         }
         return impulse;
     }
 
     function createSpatialMode(ctx, carrierFreq, file, url, destination) {
-        const sourceBus = ctx.createGain();
-        sourceBus.gain.setValueAtTime(1.0, ctx.currentTime);
+        const inputGain = ctx.createGain();
+        inputGain.gain.setValueAtTime(1.0, ctx.currentTime);
 
-        const leftFrontGain = ctx.createGain();
-        leftFrontGain.gain.setValueAtTime(0.75, ctx.currentTime);
-        const leftPan = ctx.createStereoPanner();
-        leftPan.pan.setValueAtTime(-0.75, ctx.currentTime);
+        const panner = ctx.createStereoPanner();
+        const lfo = ctx.createOscillator();
+        lfo.type = 'sine';
+        lfo.frequency.setValueAtTime(0.08, ctx.currentTime);
 
-        const rightFrontGain = ctx.createGain();
-        rightFrontGain.gain.setValueAtTime(0.75, ctx.currentTime);
-        const rightPan = ctx.createStereoPanner();
-        rightPan.pan.setValueAtTime(0.75, ctx.currentTime);
-
-        const delayL = ctx.createDelay(0.1);
-        delayL.delayTime.setValueAtTime(0.018, ctx.currentTime);
-        const delayR = ctx.createDelay(0.1);
-        delayR.delayTime.setValueAtTime(0.024, ctx.currentTime);
-
-        const frontLfo = ctx.createOscillator();
-        frontLfo.type = 'sine';
-        frontLfo.frequency.setValueAtTime(0.08, ctx.currentTime);
-
-        const frontDepth = ctx.createGain();
-        frontDepth.gain.setValueAtTime(0.2, ctx.currentTime);
-        frontLfo.connect(frontDepth);
-
-        const frontDepthInv = ctx.createGain();
-        frontDepthInv.gain.setValueAtTime(-1, ctx.currentTime);
-        frontDepth.connect(frontDepthInv);
-
-        frontDepth.connect(leftFrontGain.gain);
-        frontDepthInv.connect(rightFrontGain.gain);
-
-        sourceBus.connect(delayL);
-        delayL.connect(leftFrontGain);
-        leftFrontGain.connect(leftPan);
-        leftPan.connect(destination);
-
-        sourceBus.connect(delayR);
-        delayR.connect(rightFrontGain);
-        rightFrontGain.connect(rightPan);
-        rightPan.connect(destination);
-
-        const surroundFilter = ctx.createBiquadFilter();
-        surroundFilter.type = 'lowpass';
-        surroundFilter.frequency.setValueAtTime(1650, ctx.currentTime);
+        const lfoGain = ctx.createGain();
+        lfoGain.gain.setValueAtTime(0.6, ctx.currentTime);
+        lfo.connect(lfoGain);
+        lfoGain.connect(panner.pan);
 
         const convolver = ctx.createConvolver();
-        convolver.buffer = createSurroundImpulseResponse(ctx, 2.1, 2.6);
+        convolver.buffer = createGentleReverbBuffer(ctx, 1.2, 3.0);
 
-        const surroundWet = ctx.createGain();
-        surroundWet.gain.setValueAtTime(0.38, ctx.currentTime);
+        const wetGain = ctx.createGain();
+        wetGain.gain.setValueAtTime(0.22, ctx.currentTime);
 
-        sourceBus.connect(surroundFilter);
-        surroundFilter.connect(convolver);
-        convolver.connect(surroundWet);
-        surroundWet.connect(destination);
+        const dryGain = ctx.createGain();
+        dryGain.gain.setValueAtTime(0.9, ctx.currentTime);
 
-        const subFilter = ctx.createBiquadFilter();
-        subFilter.type = 'lowpass';
-        subFilter.frequency.setValueAtTime(130, ctx.currentTime);
+        inputGain.connect(panner);
+        panner.connect(dryGain);
+        dryGain.connect(destination);
 
-        const subGain = ctx.createGain();
-        subGain.gain.setValueAtTime(0.22, ctx.currentTime);
-
-        sourceBus.connect(subFilter);
-        subFilter.connect(subGain);
-        subGain.connect(destination);
+        panner.connect(convolver);
+        convolver.connect(wetGain);
+        wetGain.connect(destination);
 
         let carrierOsc = null;
         let customAudioEl = null;
@@ -1063,23 +1022,23 @@
             customAudioEl.loop = true;
 
             const mediaSource = ctx.createMediaElementSource(customAudioEl);
-            mediaSource.connect(sourceBus);
+            mediaSource.connect(inputGain);
             customAudioEl.play().catch(err => console.log("Spatial audio play error:", err));
         } else {
             carrierOsc = ctx.createOscillator();
             carrierOsc.type = 'sine';
             carrierOsc.frequency.setValueAtTime(carrierFreq, ctx.currentTime);
-            carrierOsc.connect(sourceBus);
+            carrierOsc.connect(inputGain);
             carrierOsc.start();
         }
 
-        frontLfo.start();
+        lfo.start();
 
         return {
             stop: () => {
                 try {
-                    frontLfo.stop();
-                    frontLfo.disconnect();
+                    lfo.stop();
+                    lfo.disconnect();
                     if (carrierOsc) {
                         carrierOsc.stop();
                         carrierOsc.disconnect();
@@ -1285,8 +1244,8 @@
             phaseSub = tDict.emdr_sub_hint;
         } else if (config.wave === 'spatial') {
             const maxSlide = (document.getElementById('visualizer-box').clientWidth / 2) - 65;
-            const panX = Math.sin(2 * Math.PI * 0.08 * elapsedSec) * (maxSlide * 0.6);
-            const scale = 0.8 + (breathLevel * 0.55);
+            const panX = Math.sin(2 * Math.PI * 0.08 * elapsedSec) * (maxSlide * 0.55);
+            const scale = 0.82 + (breathLevel * 0.55);
             orb.style.transform = `translateX(${panX.toFixed(2)}px) scale(${scale.toFixed(4)})`;
             phaseSub = tDict.spatial_sub_hint;
         } else {
@@ -1425,4 +1384,3 @@
 
 </body>
 </html>
-        
