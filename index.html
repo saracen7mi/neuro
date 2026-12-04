@@ -186,23 +186,55 @@
             box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
         }
 
-        .panel-8d {
+        .spatial-panel {
             display: none;
             margin-top: 10px;
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(45, 212, 191, 0.28);
             border-radius: 14px;
             padding: 12px;
             font-size: 0.8rem;
             line-height: 1.4;
         }
 
-        .panel-8d input[type="text"],
-        .panel-8d input[type="file"] {
+        .artist-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 6px;
+            margin-bottom: 10px;
+        }
+
+        .artist-chip {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            padding: 8px 8px;
+            border-radius: 10px;
+            font-size: 0.76rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .artist-chip small {
+            display: block;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        .artist-chip.active {
+            background: rgba(45, 212, 191, 0.18);
+            border-color: var(--accent-teal);
+            color: #fff;
+        }
+
+        .spatial-panel input[type="text"],
+        .spatial-panel input[type="file"] {
             width: 100%;
             margin-top: 5px;
             margin-bottom: 8px;
-            background: rgba(30, 41, 59, 0.85);
+            background: rgba(30, 41, 59, 0.88);
             border: 1px solid var(--border-subtle);
             color: var(--text-main);
             padding: 8px 10px;
@@ -210,22 +242,31 @@
             font-size: 0.8rem;
         }
 
-        .yt-row {
+        .yt-bar {
             display: flex;
             gap: 6px;
             margin-top: 4px;
         }
 
         .mini-btn {
-            background: rgba(56, 189, 248, 0.18);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            color: #e0f2fe;
-            padding: 8px 10px;
+            background: rgba(45, 212, 191, 0.18);
+            border: 1px solid rgba(45, 212, 191, 0.45);
+            color: #e2e8f0;
+            padding: 8px 11px;
             border-radius: 10px;
             font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
+        }
+
+        .yt-frame-box {
+            margin-top: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background: rgba(7, 11, 20, 0.9);
+            display: none;
         }
 
         select {
@@ -464,7 +505,7 @@
             <ul>
                 <li data-i18n-html="guide_1"><strong>Sjedi ili lezi:</strong> Stopala ravno na podu ili lezi na leđa. Opusti ramena i vilicu.</li>
                 <li data-i18n-html="guide_2"><strong>Glava i vrat:</strong> Neutralan položaj da zrak nesmetano prolazi kroz nos.</li>
-                <li data-i18n-html="guide_3"><strong>Slušalice:</strong> Stavi slušalice u uši za puni stereo binauralni, 8D i EMDR efekt.</li>
+                <li data-i18n-html="guide_3"><strong>Slušalice:</strong> Stavi slušalice u uši za puni stereo efekt.</li>
             </ul>
         </div>
 
@@ -494,7 +535,7 @@
         </div>
 
         <div>
-            <div class="section-title" data-i18n="sec_2">2. Audio režim (Binauralni, 8D ili EMDR)</div>
+            <div class="section-title" data-i18n="sec_2">2. Audio režim</div>
             <div class="grid-2">
                 <button class="option-btn active" data-wave="alpha" onclick="selectWave('alpha', this)">
                     <span data-i18n="w_alpha">Alfa (8 Hz)</span>
@@ -512,9 +553,9 @@
                     <span data-i18n="w_gamma">Gama (40 Hz)</span>
                     <small data-i18n="w_gamma_sub">Binauralni • Fokus i bistrina</small>
                 </button>
-                <button class="option-btn" data-wave="8d" onclick="selectWave('8d', this)">
-                    <span data-i18n="w_8d">8D Terapija (0.12 Hz)</span>
-                    <small data-i18n="w_8d_sub">Spori preljev • Audio ili baza</small>
+                <button class="option-btn" data-wave="spatial" onclick="selectWave('spatial', this)">
+                    <span data-i18n="w_spatial">Prostorni preljev</span>
+                    <small data-i18n="w_spatial_sub">Izvođač / YT ili baza</small>
                 </button>
                 <button class="option-btn emdr-btn" data-wave="emdr" onclick="selectWave('emdr', this)">
                     <span data-i18n="w_emdr">EMDR Reset (0.33 Hz)</span>
@@ -522,30 +563,52 @@
                 </button>
             </div>
 
-            <!-- KONTROLE ZA 8D REŽIM -->
-            <div id="panel-8d" class="panel-8d">
-                <div style="color:#7dd3fc; font-weight:600; margin-bottom:4px;" data-i18n="d8_title">
-                    8D Terapijski preljev (spori ciklus L/D)
+            <!-- KONTROLE ZA PROSTORNI PRELJEV -->
+            <div id="spatial-panel" class="spatial-panel">
+                <div style="color:#5eead4; font-weight:600; margin-bottom:4px;" data-i18n="sp_title">
+                    Odaberi izvođača / stil ili muziku sa uređaja
                 </div>
-                <p style="color:#cbd5e1; margin-bottom:8px;" data-i18n="d8_fallback">
-                    Ako ne odabereš fajl, automatski se koristi 8D preljev na postojećim frekvencijama iz sekcija 2 i 3.
+                <p style="color:#cbd5e1; margin-bottom:6px;" data-i18n="sp_fallback">
+                    Ako ne pustiš vanjski zvuk, preljev automatski radi na odabranoj frekvenciji i osnovnom tonu.
                 </p>
 
-                <label for="local-audio-file" style="display:block; color:#94a3b8; font-size:0.75rem;" data-i18n="d8_file_lbl">
-                    1. Odaberi muziku / audio sa uređaja (MP3, WAV, OGG):
+                <div class="artist-grid" id="artist-list">
+                    <button type="button" class="artist-chip active" data-query="Ludovico Einaudi Nuvole Bianche" onclick="pickArtist(this)">
+                        Ludovico Einaudi
+                        <small data-i18n="art_piano">Klavir • Smirivanje</small>
+                    </button>
+                    <button type="button" class="artist-chip" data-query="Max Richter Sleep ambient" onclick="pickArtist(this)">
+                        Max Richter
+                        <small data-i18n="art_ambient">Ambijent • Duboki mir</small>
+                    </button>
+                    <button type="button" class="artist-chip" data-query="Brian Eno Music for Airports" onclick="pickArtist(this)">
+                        Brian Eno
+                        <small data-i18n="art_space">Prostor • Opuštanje</small>
+                    </button>
+                    <button type="button" class="artist-chip" data-query="Nils Frahm Says ambient" onclick="pickArtist(this)">
+                        Nils Frahm
+                        <small data-i18n="art_focus">Fokus • Blagi ritam</small>
+                    </button>
+                </div>
+
+                <label for="artist-search-input" style="display:block; color:#94a3b8; font-size:0.74rem;" data-i18n="sp_yt_lbl">
+                    Izvođač ili numera na YouTube-u:
+                </label>
+                <div class="yt-bar">
+                    <input type="text" id="artist-search-input" style="margin:0;" value="Ludovico Einaudi Nuvole Bianche">
+                    <button type="button" class="mini-btn" onclick="openYouTubeSearch()" data-i18n="sp_yt_btn">Nađi na YT</button>
+                </div>
+
+                <div class="yt-frame-box" id="yt-frame-box">
+                    <iframe id="yt-embed-player" width="100%" height="145" src="" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                </div>
+
+                <label for="local-audio-file" style="display:block; color:#94a3b8; font-size:0.74rem; margin-top:8px;" data-i18n="sp_file_lbl">
+                    Ili odaberi audio fajl sa uređaja (MP3, WAV, OGG):
                 </label>
                 <input type="file" id="local-audio-file" accept="audio/*">
-
-                <label for="yt-input" style="display:block; color:#94a3b8; font-size:0.75rem;" data-i18n="d8_yt_lbl">
-                    2. YouTube link ili naziv numere (otvara se posebno zbog zaštite browsera):
-                </label>
-                <div class="yt-row">
-                    <input type="text" id="yt-input" style="margin:0;" placeholder="https://youtu.be/... ili naziv numere">
-                    <button type="button" class="mini-btn" onclick="openYouTubeSource()" data-i18n="d8_yt_btn">Otvori YT</button>
-                </div>
-                <small style="display:block; color:#94a3b8; margin-top:6px; font-size:0.71rem;" data-i18n="d8_yt_note">
-                    Browser ne dozvoljava direktno 8D paniranje YouTube streama, ali možeš pustiti YT u pozadini i pratiti vizuelni/frekvencijski 8D ritam ovdje.
-                </small>
             </div>
         </div>
 
@@ -649,25 +712,28 @@
             guide_title: "🧘‍♂️ Uputstvo za idealan položaj",
             guide_1: "<strong>Sjedi ili lezi:</strong> Stopala ravno na podu ili lezi na leđa. Opusti ramena i vilicu.",
             guide_2: "<strong>Glava i vrat:</strong> Neutralan položaj da zrak nesmetano prolazi kroz nos.",
-            guide_3: "<strong>Slušalice:</strong> Stavi slušalice u uši za puni stereo binauralni, 8D i EMDR efekt.",
+            guide_3: "<strong>Slušalice:</strong> Stavi slušalice u uši za puni stereo efekt.",
             sec_0: "0. Trenutni nivo napetosti (1 = Miran, 5 = Jak stres)",
             s_1: "Miran", s_2: "Blago", s_3: "Srednje", s_4: "Napeto", s_5: "Jak stres",
             sec_1: "1. Protokol disanja (0.1 Hz ritam)",
             prot_coh: "Koherentno", prot_coh_sub: "5s udah / 5s izdah",
             prot_sigh: "Fiziološki uzdah", prot_sigh_sub: "2.5s + 1s udah / 6.5s izdah",
-            sec_2: "2. Audio režim (Binauralni, 8D ili EMDR)",
+            sec_2: "2. Audio režim",
             w_alpha: "Alfa (8 Hz)", w_alpha_sub: "Binauralni • Smiren fokus",
             w_theta: "Theta (6 Hz)", w_theta_sub: "Binauralni • Duboki reset",
             w_delta: "Delta (3 Hz)", w_delta_sub: "Binauralni • Gašenje napetosti",
             w_gamma: "Gama (40 Hz)", w_gamma_sub: "Binauralni • Fokus i bistrina",
-            w_8d: "8D Terapija (0.12 Hz)", w_8d_sub: "Spori preljev • Audio ili baza",
+            w_spatial: "Prostorni preljev", w_spatial_sub: "Izvođač / YT ili baza",
             w_emdr: "EMDR Reset (0.33 Hz)", w_emdr_sub: "Bilateralni L/D • Emotivni blok",
-            d8_title: "8D Terapijski preljev (spori ciklus L/D)",
-            d8_fallback: "Ako ne odabereš fajl, automatski se koristi 8D preljev na postojećim frekvencijama iz sekcija 2 i 3.",
-            d8_file_lbl: "1. Odaberi muziku / audio sa uređaja (MP3, WAV, OGG):",
-            d8_yt_lbl: "2. YouTube link ili naziv numere (otvara se posebno zbog zaštite browsera):",
-            d8_yt_btn: "Otvori YT",
-            d8_yt_note: "Browser ne dozvoljava direktno 8D paniranje YouTube streama, ali možeš pustiti YT u pozadini i pratiti vizuelni/frekvencijski 8D ritam ovdje.",
+            sp_title: "Odaberi izvođača / stil ili muziku sa uređaja",
+            sp_fallback: "Ako ne pustiš vanjski zvuk, preljev automatski radi na odabranoj frekvenciji i osnovnom tonu.",
+            art_piano: "Klavir • Smirivanje",
+            art_ambient: "Ambijent • Duboki mir",
+            art_space: "Prostor • Opuštanje",
+            art_focus: "Fokus • Blagi ritam",
+            sp_yt_lbl: "Izvođač ili numera na YouTube-u:",
+            sp_yt_btn: "Nađi na YT",
+            sp_file_lbl: "Ili odaberi audio fajl sa uređaja (MP3, WAV, OGG):",
             sec_3: "3. Osnovni ton (Carrier frekvencija)",
             c_174: "174 Hz — Niska frekvencija za opuštanje",
             c_200: "200 Hz — Topli ton (Preporučeno za BT slušalice)",
@@ -699,7 +765,7 @@
             exhale_long: "DUGI, SPORI IZDAH",
             exhale_long_sub: "Polako ispuštaj zrak kroz usta (6.5s)",
             emdr_sub_hint: "Prati očima krug lijevo-desno i diši u ritmu",
-            d8_sub_hint: "Spori 8D preljev lijevo-desno u ritmu disanja",
+            spatial_sub_hint: "Spori prostorni preljev u ritmu disanja",
             vagus_title: "2. Živac Vagus i srčani ritam (0.1 Hz)",
             vagus_desc: "Ritmom od 6 ciklusa u minuti aktiviran je parasimpatikus. Usklađeni su rad srca i disanje (HRV), čime je prekinuto lučenje kortizola.",
             base_title: "3. Zvučna baza",
@@ -711,25 +777,28 @@
             guide_title: "🧘‍♂️ Optimal Posture Guide",
             guide_1: "<strong>Sit or lie down:</strong> Feet flat on the floor or lie on your back. Relax shoulders and jaw.",
             guide_2: "<strong>Head & neck:</strong> Neutral alignment so air flows freely through your nose.",
-            guide_3: "<strong>Headphones:</strong> Wear stereo headphones for full binaural, 8D, and EMDR effect.",
+            guide_3: "<strong>Headphones:</strong> Wear stereo headphones for full stereo effect.",
             sec_0: "0. Current tension level (1 = Calm, 5 = High stress)",
             s_1: "Calm", s_2: "Mild", s_3: "Moderate", s_4: "Tense", s_5: "High stress",
             sec_1: "1. Breathing Protocol (0.1 Hz rhythm)",
             prot_coh: "Coherent", prot_coh_sub: "5s inhale / 5s exhale",
             prot_sigh: "Physiological Sigh", prot_sigh_sub: "2.5s + 1s inhale / 6.5s exhale",
-            sec_2: "2. Audio Mode (Binaural, 8D or EMDR)",
+            sec_2: "2. Audio Mode",
             w_alpha: "Alpha (8 Hz)", w_alpha_sub: "Binaural • Calm focus",
             w_theta: "Theta (6 Hz)", w_theta_sub: "Binaural • Deep reset",
             w_delta: "Delta (3 Hz)", w_delta_sub: "Binaural • Tension release",
             w_gamma: "Gamma (40 Hz)", w_gamma_sub: "Binaural • Focus & clarity",
-            w_8d: "8D Therapy (0.12 Hz)", w_8d_sub: "Slow pan • Audio or base",
+            w_spatial: "Spatial Flow", w_spatial_sub: "Artist / YT or base",
             w_emdr: "EMDR Reset (0.33 Hz)", w_emdr_sub: "Bilateral L/R • Emotional block",
-            d8_title: "8D Therapy Pan (slow L/R cycle)",
-            d8_fallback: "If no file is chosen, a slow 8D pan automatically runs on your selected frequency and base tone.",
-            d8_file_lbl: "1. Choose music / audio from device (MP3, WAV, OGG):",
-            d8_yt_lbl: "2. YouTube link or track name (opens separately due to browser restrictions):",
-            d8_yt_btn: "Open YT",
-            d8_yt_note: "Browsers block direct 8D panning of YouTube streams, but you can play YT in the background while following the visual/frequency 8D rhythm here.",
+            sp_title: "Choose an artist / style or audio from device",
+            sp_fallback: "If no external audio is played, the flow automatically runs on your selected frequency and base tone.",
+            art_piano: "Piano • Calming",
+            art_ambient: "Ambient • Deep peace",
+            art_space: "Space • Relaxation",
+            art_focus: "Focus • Gentle flow",
+            sp_yt_lbl: "Artist or track on YouTube:",
+            sp_yt_btn: "Find on YT",
+            sp_file_lbl: "Or choose an audio file from device (MP3, WAV, OGG):",
             sec_3: "3. Base Tone (Carrier frequency)",
             c_174: "174 Hz — Low grounding frequency",
             c_200: "200 Hz — Warm tone (Recommended for BT headphones)",
@@ -761,7 +830,7 @@
             exhale_long: "LONG, SLOW EXHALE",
             exhale_long_sub: "Slowly release air through your mouth (6.5s)",
             emdr_sub_hint: "Follow the orb left-to-right with your eyes and breathe",
-            d8_sub_hint: "Slow 8D left-to-right pan in rhythm with your breathing",
+            spatial_sub_hint: "Slow spatial flow in rhythm with your breathing",
             vagus_title: "2. Vagus Nerve & Heart Rate (0.1 Hz)",
             vagus_desc: "At 6 breaths per minute, your parasympathetic system was activated, synchronizing heart rate and breathing (HRV) to halt cortisol release.",
             base_title: "3. Sound Base",
@@ -807,13 +876,13 @@
                 en: "Encouraged high-frequency synchrony linked to alert attention, information processing, and mental clarity without tension."
             }
         },
-        "8d": {
+        spatial: {
             hz: 0.12,
-            name: { bs: "8D Terapijski preljev (0.12 Hz)", en: "8D Therapy Pan (0.12 Hz)" },
-            title: { bs: "1. 8D Terapijski preljev (0.12 Hz)", en: "1. 8D Therapy Pan (0.12 Hz)" },
+            name: { bs: "Prostorni preljev (0.12 Hz)", en: "Spatial Flow (0.12 Hz)" },
+            title: { bs: "1. Prostorni preljev (0.12 Hz)", en: "1. Spatial Flow (0.12 Hz)" },
             brainEffect: {
-                bs: "Spori i mekani preljev zvuka lijevo-desno (0.12 Hz) stvara prostornu smirenost i blagu bilateralnu stimulaciju bez naglih skokova.",
-                en: "A slow, gentle left-right audio pan (0.12 Hz) creates spatial calm and soft bilateral stimulation without harsh jumps."
+                bs: "Spori i mekani prostorni preljev stvara smirujuću dubinu i blagu bilateralnu ravnotežu bez naglih skokova.",
+                en: "A slow, gentle spatial flow creates calming depth and soft bilateral balance without harsh jumps."
             }
         },
         emdr: {
@@ -870,7 +939,7 @@
 
     let customAudioEl = null;
     let customObjectUrl = null;
-    let eightDLfo = null;
+    let spatialLfo = null;
 
     let isRunning = false;
     let sessionStartTime = 0;
@@ -925,20 +994,27 @@
         config.wave = val;
         document.querySelectorAll('[data-wave]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        document.getElementById('panel-8d').style.display = (val === '8d') ? 'block' : 'none';
+        document.getElementById('spatial-panel').style.display = (val === 'spatial') ? 'block' : 'none';
     }
 
-    function openYouTubeSource() {
-        const raw = document.getElementById('yt-input').value.trim();
-        if (!raw) {
-            window.open('https://www.youtube.com/results?search_query=8d+relaxing+music', '_blank', 'noopener,noreferrer');
-            return;
-        }
-        if (raw.startsWith('http://') || raw.startsWith('https://')) {
-            window.open(raw, '_blank', 'noopener,noreferrer');
-        } else {
-            window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(raw), '_blank', 'noopener,noreferrer');
-        }
+    function pickArtist(chip) {
+        document.querySelectorAll('.artist-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const q = chip.getAttribute('data-query') || '';
+        document.getElementById('artist-search-input').value = q;
+        loadYouTubePlaylistSearch(q);
+    }
+
+    function openYouTubeSearch() {
+        const q = document.getElementById('artist-search-input').value.trim();
+        loadYouTubePlaylistSearch(q || 'Ludovico Einaudi Nuvole Bianche');
+    }
+
+    function loadYouTubePlaylistSearch(queryText) {
+        const box = document.getElementById('yt-frame-box');
+        const frame = document.getElementById('yt-embed-player');
+        frame.src = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(queryText)}&autoplay=1`;
+        box.style.display = 'block';
     }
 
     function selectDuration(sec, btn) {
@@ -1010,18 +1086,18 @@
         };
     }
 
-    function createTherapy8DMode(ctx, carrierFreq, file, destination) {
+    function createSpatialMode(ctx, carrierFreq, file, destination) {
         const panSpeedHz = 0.12;
         const panner = ctx.createStereoPanner();
 
-        eightDLfo = ctx.createOscillator();
-        eightDLfo.type = 'sine';
-        eightDLfo.frequency.setValueAtTime(panSpeedHz, ctx.currentTime);
+        spatialLfo = ctx.createOscillator();
+        spatialLfo.type = 'sine';
+        spatialLfo.frequency.setValueAtTime(panSpeedHz, ctx.currentTime);
 
         const lfoGain = ctx.createGain();
         lfoGain.gain.setValueAtTime(0.8, ctx.currentTime);
 
-        eightDLfo.connect(lfoGain);
+        spatialLfo.connect(lfoGain);
         lfoGain.connect(panner.pan);
         panner.connect(destination);
 
@@ -1039,26 +1115,25 @@
             mediaSource.connect(softFilter);
             softFilter.connect(panner);
 
-            eightDLfo.start();
-            customAudioEl.play().catch(err => console.log("8D file play error:", err));
+            spatialLfo.start();
+            customAudioEl.play().catch(err => console.log("Spatial file play error:", err));
         } else {
-            // Rezerva kad nije odabran fajl: spori 8D preljev na postojećem osnovnom tonu i frekvenciji
             carrierOsc = ctx.createOscillator();
             carrierOsc.type = 'sine';
             carrierOsc.frequency.setValueAtTime(carrierFreq, ctx.currentTime);
             carrierOsc.connect(panner);
 
             carrierOsc.start();
-            eightDLfo.start();
+            spatialLfo.start();
         }
 
         return {
             stop: () => {
                 try {
-                    if (eightDLfo) {
-                        eightDLfo.stop();
-                        eightDLfo.disconnect();
-                        eightDLfo = null;
+                    if (spatialLfo) {
+                        spatialLfo.stop();
+                        spatialLfo.disconnect();
+                        spatialLfo = null;
                     }
                     if (carrierOsc) {
                         carrierOsc.stop();
@@ -1096,10 +1171,10 @@
 
         if (config.wave === 'emdr') {
             activeModeEngine = createEMDRMode(audioCtx, config.carrier, 0.33, masterGain);
-        } else if (config.wave === '8d') {
+        } else if (config.wave === 'spatial') {
             const fileInput = document.getElementById('local-audio-file');
             const chosenFile = (fileInput && fileInput.files && fileInput.files[0]) ? fileInput.files[0] : null;
-            activeModeEngine = createTherapy8DMode(audioCtx, config.carrier, chosenFile, masterGain);
+            activeModeEngine = createSpatialMode(audioCtx, config.carrier, chosenFile, masterGain);
         } else {
             const beatFreq = waveDetails[config.wave].hz;
             activeModeEngine = createBinauralMode(audioCtx, config.carrier, beatFreq, masterGain);
@@ -1191,7 +1266,7 @@
         document.getElementById('result-view').style.display = 'none';
         document.getElementById('session-view').style.display = 'flex';
 
-        const isLateral = (config.wave === 'emdr' || config.wave === '8d');
+        const isLateral = (config.wave === 'emdr' || config.wave === 'spatial');
         document.getElementById('outer-ring').style.opacity = isLateral ? '0.15' : '1';
         document.getElementById('emdr-track').style.display = isLateral ? 'block' : 'none';
 
@@ -1261,12 +1336,12 @@
             const scale = 0.75 + (breathLevel * 0.25);
             orb.style.transform = `translateX(${panX.toFixed(2)}px) scale(${scale.toFixed(4)})`;
             phaseSub = tDict.emdr_sub_hint;
-        } else if (config.wave === '8d') {
+        } else if (config.wave === 'spatial') {
             const maxSlide = (document.getElementById('visualizer-box').clientWidth / 2) - 65;
             const panX = Math.sin(2 * Math.PI * 0.12 * elapsedSec) * (maxSlide * 0.85);
             const scale = 0.8 + (breathLevel * 0.55);
             orb.style.transform = `translateX(${panX.toFixed(2)}px) scale(${scale.toFixed(4)})`;
-            phaseSub = tDict.d8_sub_hint;
+            phaseSub = tDict.spatial_sub_hint;
         } else {
             const scale = 0.85 + (breathLevel * 0.9);
             orb.style.transform = `translateX(0px) scale(${scale.toFixed(4)})`;
